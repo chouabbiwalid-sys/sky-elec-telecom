@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SKY ELEC-TELECOM : électricité bâtiment, éclairage architectural, domotique KNX, détection incendie, sécurité et réseaux à Annaba et environs. Devis gratuit.">
+  <meta name="theme-color" content="#061529">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_DZ">
+  <meta property="og:title" content="SKY ELEC-TELECOM | Électricité, Domotique KNX & Réseaux">
+  <meta property="og:description" content="Études, installation et maintenance en électricité, domotique KNX, sécurité incendie et réseaux à Annaba.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23061529'/%3E%3Cpath d='M36 8L16 36h14l-3 20 21-30H34z' fill='%2306b6d4'/%3E%3C/svg%3E">
   <title>SKY ELEC-TELECOM | Électricité, Domotique KNX & Réseaux</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +29,20 @@
       --white: #ffffff;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      scroll-behavior: smooth;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
     }
 
     body {
@@ -60,8 +76,33 @@
       gap: 8px;
     }
 
-    .logo span {
+    .logo {
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .logo svg {
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-text .sky {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo-text .sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
       color: var(--cyan);
+      margin-top: 4px;
     }
 
     nav {
@@ -252,7 +293,7 @@
       overflow: hidden;
     }
 
-    .card::top {
+    .card::before {
       content: "";
       position: absolute;
       top: 0;
@@ -262,6 +303,10 @@
       background: var(--cyan);
       opacity: 0;
       transition: opacity 0.3s;
+    }
+
+    .card:hover::before {
+      opacity: 1;
     }
 
     .card:hover {
@@ -411,6 +456,120 @@
       font-size: 15px;
     }
 
+
+    /* REALISATIONS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .project {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: var(--white);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .project-visual {
+      height: 150px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0e3a6d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+    }
+
+    .project-body {
+      padding: 22px;
+    }
+
+    .project-body .tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .project-body h3 {
+      color: var(--primary);
+      font-size: 18px;
+      margin: 6px 0 8px;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* FORMULAIRE */
+    .quote-form {
+      text-align: left;
+      margin: 10px 0 35px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .quote-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .quote-form label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .quote-form input,
+    .quote-form select,
+    .quote-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-main);
+      background: var(--white);
+    }
+
+    .quote-form input:focus,
+    .quote-form select:focus,
+    .quote-form textarea:focus {
+      outline: 2px solid var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .quote-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .quote-form button.btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      justify-content: center;
+    }
+
+    .divider {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin: 0 0 20px;
+    }
+
     /* FOOTER */
     footer {
       background: var(--primary);
@@ -450,6 +609,11 @@
       transform: scale(1.04);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .btn, .whatsapp { transition: none; }
+    }
+
     @media (max-width: 768px) {
       header {
         flex-direction: column;
@@ -473,17 +637,47 @@
       .contact-box {
         padding: 28px 20px;
       }
+      .quote-form {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "SKY ELEC-TELECOM",
+    "description": "Électricité bâtiment, domotique KNX, détection incendie, sécurité et réseaux.",
+    "telephone": "+213698004533",
+    "email": "chouabbiwalid@gmail.com",
+    "areaServed": "Annaba, Algérie"
+  }
+  </script>
 </head>
 
 <body>
 
   <header>
-    <div class="logo">SKY <span>ELEC-TELECOM</span></div>
+    <a href="#accueil" class="logo" aria-label="SKY ELEC-TELECOM, accueil">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0e3a6d"/>
+            <stop offset="1" stop-color="#061529"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30" fill="url(#lg)" stroke="#06b6d4" stroke-width="2"/>
+        <path d="M10 44c8-10 18-14 28-12" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M37 8L17 36h14l-3 20 21-30H35z" fill="#f59e0b"/>
+        <circle cx="50" cy="16" r="2.5" fill="#06b6d4"/>
+        <circle cx="14" cy="20" r="1.8" fill="#06b6d4" opacity="0.7"/>
+      </svg>
+      <span class="logo-text"><span class="sky">SKY</span><span class="sub">ELEC-TELECOM</span></span>
+    </a>
     <nav>
       <a href="#accueil">Accueil</a>
       <a href="#services">Services</a>
+      <a href="#realisations">Réalisations</a>
       <a href="#apropos">À propos</a>
       <a href="#contact" class="nav-cta">Devis & Contact</a>
     </nav>
@@ -562,6 +756,49 @@
     </div>
   </section>
 
+  <!-- REALISATIONS -->
+  <section id="realisations">
+    <div class="section-header">
+      <span class="section-tag">Réalisations</span>
+      <h2>Des projets à la hauteur de vos exigences</h2>
+      <p>Un aperçu de nos types d'interventions, du logement individuel à l'établissement hôtelier.</p>
+    </div>
+    <div class="projects-grid">
+      <article class="project">
+        <div class="project-visual"><svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="project-body">
+          <span class="tag">Résidentiel</span>
+          <h3>Villa connectée KNX</h3>
+          <p>Éclairage, volets et climatisation pilotés par scénarios, avec commande locale et à distance.</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-visual"><svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="project-body">
+          <span class="tag">Tertiaire</span>
+          <h3>Installation électrique complète</h3>
+          <p>Tableaux généraux, distribution et éclairage de locaux professionnels aux normes NF C 15-100.</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-visual"><svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="project-body">
+          <span class="tag">Sécurité</span>
+          <h3>Détection incendie et anti-intrusion</h3>
+          <p>Systèmes adressables, alarmes et contrôle d'accès pour la protection des biens et des personnes.</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-visual"><svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+        <div class="project-body">
+          <span class="tag">Réseaux</span>
+          <h3>Câblage structuré VDI</h3>
+          <p>Baies de brassage, réseau d'entreprise et raccordement fibre optique.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- A PROPOS -->
   <section id="apropos">
     <div class="about-container">
@@ -595,6 +832,38 @@
       <h2>Contactez SKY ELEC-TELECOM</h2>
       <p style="color: var(--text-muted);">Disponible pour vos études, devis ou interventions techniques.</p>
 
+      <form class="quote-form" id="quote-form">
+        <div>
+          <label for="nom">Nom et prénom</label>
+          <input type="text" id="nom" name="nom" required autocomplete="name">
+        </div>
+        <div>
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" name="tel" required autocomplete="tel">
+        </div>
+        <div class="full">
+          <label for="service">Type de prestation</label>
+          <select id="service" name="service" required>
+            <option value="">Choisir…</option>
+            <option>Électricité bâtiment</option>
+            <option>Éclairage architectural</option>
+            <option>Domotique KNX</option>
+            <option>Détection incendie</option>
+            <option>Anti-intrusion & Sécurité</option>
+            <option>Réseaux & Télécoms</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="message">Décrivez votre projet</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" class="btn">Envoyer ma demande par WhatsApp</button>
+        </div>
+      </form>
+      <p class="divider">ou contactez-nous directement :</p>
+
       <div class="contact-grid">
         <div class="contact-item">
           <strong>Téléphone</strong>
@@ -625,5 +894,17 @@
     WhatsApp
   </a>
 
+  <script>
+    document.getElementById('quote-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var text = 'Bonjour SKY ELEC-TELECOM, je souhaite un devis.%0A' +
+        'Nom : ' + encodeURIComponent(f.nom.value) + '%0A' +
+        'Téléphone : ' + encodeURIComponent(f.tel.value) + '%0A' +
+        'Prestation : ' + encodeURIComponent(f.service.value) + '%0A' +
+        'Projet : ' + encodeURIComponent(f.message.value);
+      window.open('https://wa.me/213698004533?text=' + text, '_blank', 'noopener');
+    });
+  </script>
 </body>
 </html>
